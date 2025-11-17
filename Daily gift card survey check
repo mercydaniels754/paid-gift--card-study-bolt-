@@ -1,0 +1,40 @@
+import os
+import requests
+
+# Your keywords
+keywords = [
+    "LGBTQ", "Lavender lab Instagram", "PTSD", "Prep", "Self harm",
+    # ... all the other keywords you already listed
+    "Comics"
+]
+
+# Example: Telegram notification function
+def send_telegram(message):
+    token = os.getenv("TELEGRAM_BOT_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    data = {"chat_id": chat_id, "text": message}
+    requests.post(url, data=data)
+
+# Example: function to check posts (simplified for illustration)
+def check_for_posts():
+    # This is where you add logic to scrape websites, Reddit, Twitter/X, etc.
+    # For demo purposes, we'll simulate a found post:
+    example_posts = [
+        "New paid survey for mental health studies online",
+        "Participate in a gift card study about PTSD"
+    ]
+    found = []
+    for post in example_posts:
+        if any(keyword.lower() in post.lower() for keyword in keywords):
+            found.append(post)
+    return found
+
+def main():
+    posts = check_for_posts()
+    if posts:
+        for p in posts:
+            send_telegram(p)
+
+if __name__ == "__main__":
+    main()
